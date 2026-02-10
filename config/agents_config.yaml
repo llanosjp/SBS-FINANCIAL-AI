@@ -1,0 +1,38 @@
+# Configuracion de Agentes SBS Financial AI
+
+# Base de datos
+database:
+  path: "data/sbs_financial.db"
+  table: "eeff"
+
+# LLM Configuration
+llm:
+  provider: "anthropic"  # anthropic, openai
+  model: "claude-sonnet-4-20250514"
+  temperature: 0.0
+  max_tokens: 4096
+
+# Agentes
+agents:
+  orchestrator:
+    description: "Orquestador principal que decide que agentes usar"
+
+  sql_agent:
+    description: "Genera y ejecuta queries SQL sobre datos financieros"
+    max_retries: 3
+
+  rag_agent:
+    description: "Busca contexto en documentos (memorias, notas EEFF)"
+    vector_store: "data/vector_store"
+
+  web_agent:
+    description: "Busca informacion en la web"
+    search_engine: "google"
+
+# Conceptos KPI disponibles
+kpis:
+  - "Gastos Financieros"
+  - "Provisiones"
+  - "Gastos Administrativos"
+  - "Resultado Neto"
+  - "Utilidades"
