@@ -235,4 +235,4 @@ MIT
 
 ## Autor
 
-**Jean Pierre**
+**Jean Pierre Llanos Gutierrez**
